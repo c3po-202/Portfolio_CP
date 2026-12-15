@@ -34,10 +34,13 @@
 - Leistungen alt: Moderation & Facilitation, Mediation, Beratung (systemisch).
 - Referenzen alt: Hausgemeinschaft Weichselstr. 52, Christine Boock, anonyme Mediationsklient:innen.
 - Glossar alt: Systemische Beratung, Facilitation, Feld, Gewaltfreie Kommunikation.
-- Zu korrigieren: Straße im Impressum ("Suttgarter Str. 10") weicht vom Datenschutz ("Stuttgarter Str.10") ab, Tippfehler "Streitbeilgungsverfahren", TTDSG heißt seit 2024 TDDDG.
+- Zu korrigieren: Adresse ist umgezogen (jetzt Bad Belzig, Brandenburg, nicht mehr Berlin), in Impressum UND Datenschutzerklärung aktualisieren. Tippfehler "Streitbeilgungsverfahren" beheben, TTDSG heißt seit 2024 TDDDG. Die alte Seite nennt auf der Startseite noch Berlin als Standort, das ist anzupassen.
+- Die vollständige Anschrift steht nur in impressum.html und datenschutz.html, nicht in Notizen oder Specs.
 
 ## Technik-Hinweis
-- Kontaktformular braucht einen externen Formular-Dienst (z. B. Formspree), da reine HTML-Seite ohne Server. Der Dienst muss in die Datenschutzerklärung. Entscheidung in der Tech-Spec.
+- Kontaktformular braucht einen externen Dienst, da reine HTML-Seite ohne Server. Entscheidung: Jotform mit EU-Rechenzentrum (Frankfurt), eingebettet per iframe, erst nach Klick geladen. Formspree (USA) und Formspark (kein Impressum auf deren Seite) abgelehnt. Dienst muss in die Datenschutzerklärung, AV-Vertrag im Jotform-Konto abschließen.
+- Impressum und Datenschutz sind eigene Seiten (impressum.html, datenschutz.html).
+- Englisch ist Version 2.
 
 ## Termin
 - Flexibel, spätestens online vor dem 31.12.2026.
