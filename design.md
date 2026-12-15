@@ -53,7 +53,7 @@ Umsetzung mit clamp(). Fließtext Zeilenhöhe 1.5. Schriftgrößen in rem.
 
 **Kopf (header):** Seitenname links (Charlotte Popp), Navigation rechts. Auf dem Handy ein Button "Menü", der die Navigation aufklappt.
 
-**Start (hero):** Illustration (Header_Illu_CP.png) als Hintergrund, mindestens 500px hoch. h1 "Miteinander besser sein." in Weiß auf dunkler Folie (Schwarz mit ca. 40 % Deckkraft, Kontrast vor dem Test prüfen). Darunter die Unterzeile in der System-Sans. Platz für einen kurzen Satz zu den drei Säulen.
+**Start (hero):** Die Header-Illustration (PNG, 1920 x 800 px, weiße Strichzeichnung auf Blau, der Blauton ist im Bild enthalten) als Hintergrund, Rückfallfarbe --farbe-akzent (#447690), mindestens 500px hoch. Kein CSS-Filter nötig. Die Zeichnung liegt im mittleren Bildbereich, Text sitzt oberhalb oder unterhalb davon, nicht darüber (Platzierung beim Bau mit Charlotte klären). h1 "Miteinander besser sein." in Weiß, darunter die Unterzeile in der System-Sans, ebenfalls Weiß. Weiß auf Blau hat ca. 5,0 : 1, keine Folie nötig. Platz für einen kurzen Satz zu den drei Säulen.
 
 **Säulen-Karte (article):** Weiße Fläche, quadratisches GIF oben als Button, h3 in Blau oder Schwarz, Kurztext, "Mehr" als Aufklapper (details/summary). Auf dem Desktop drei Spalten, auf dem Tablet zwei, auf dem Handy eine.
 
