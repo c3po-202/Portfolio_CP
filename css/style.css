@@ -206,6 +206,83 @@ a:hover {
   text-decoration: underline;
 }
 
+/* ---------- Buttons ---------- */
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 1em 1.33em;
+  border: 1px solid var(--farbe-text);
+  background: var(--farbe-text);
+  color: var(--farbe-flaeche);
+  font-family: var(--schrift-sans);
+  font-size: var(--text);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.knopf:hover {
+  text-decoration: underline;
+}
+
+/* Variante für blaue Flächen: weiß mit schwarzem Text */
+.knopf-hell {
+  border-color: var(--farbe-flaeche);
+  background: var(--farbe-flaeche);
+  color: var(--farbe-text);
+}
+
+/* ---------- Start-Bereich (Hero) ---------- */
+/* Blaue Fläche, weißer Text (ca. 5,0 : 1). Das Bild bringt denselben Blauton mit. */
+.hero {
+  background: var(--farbe-akzent);
+  color: var(--farbe-flaeche);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1; /* Text liegt immer über dem Bild */
+  max-width: calc(var(--breite-text) + 2 * var(--seiten-padding));
+  margin-inline: 0;
+  padding-block: calc(var(--block-abstand) * 2) var(--abstand-4);
+}
+
+/* Auf großen Bildschirmen den Text an der Seitenkante des Inhalts ausrichten */
+@media (min-width: 1200px) {
+  .hero-text {
+    margin-inline: max(0px, calc((100% - var(--breite-breit)) / 2));
+  }
+}
+
+.hero h1 {
+  color: var(--farbe-flaeche);
+}
+
+.hero-unterzeile {
+  margin-bottom: var(--abstand-4);
+  font-family: var(--schrift-sans);
+  font-size: var(--text-gross);
+}
+
+/* Die Zeichnung beginnt im Bild erst nach ca. 30 % der Höhe (= 12,5 % der Breite).
+   Mit dem negativen Abstand rutscht der Text in diesen leeren oberen Bereich.
+   Die Linien beginnen dadurch immer direkt unter dem Text, nie darunter verdeckt. */
+.hero-bild {
+  width: 100%;
+  height: auto;
+  margin-top: -12vw;
+}
+
+/* Fokusring auf blauer Fläche: weißer Rand außen, schwarzer innen bleibt erkennbar */
+.hero :focus-visible {
+  outline-color: var(--farbe-flaeche);
+  box-shadow: 0 0 0 5px var(--farbe-text);
+}
+
 /* ---------- Bereiche (vorläufig) ---------- */
 .bereich {
   padding-block: calc(var(--block-abstand) * 2);
