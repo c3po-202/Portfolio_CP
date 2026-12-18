@@ -589,6 +589,74 @@ details[open] > summary {
   margin-bottom: var(--abstand-3);
 }
 
+/* ---------- Mobiles Menü ----------
+   Der Menü-Button wird nur mit Skript gezeigt. Ohne Skript bleibt die Navigation immer sichtbar. */
+.menue-knopf {
+  display: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.6em 1.1em;
+  border: 1px solid var(--farbe-text);
+  background: var(--farbe-flaeche);
+  color: var(--farbe-text);
+  font-family: var(--schrift-sans);
+  font-size: var(--text-klein);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (max-width: 759px) {
+  .js .menue-knopf {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .js .navigation {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  .js .navigation.offen {
+    display: block;
+  }
+
+  .js .navigation ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .js .navigation li + li {
+    border-top: 1px solid var(--farbe-linie);
+  }
+
+  .js .navigation a {
+    width: 100%;
+  }
+}
+
+/* ---------- GIF als Button ---------- */
+.gif-knopf {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.gif-knopf img,
+.gif-knopf canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 /* ---------- Bereiche (vorläufig) ---------- */
 .bereich {
   padding-block: calc(var(--block-abstand) * 2);
