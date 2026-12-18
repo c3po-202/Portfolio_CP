@@ -657,6 +657,27 @@ details[open] > summary {
   display: none !important;
 }
 
+/* ---------- Impressum und Datenschutz ---------- */
+.rechtstext {
+  max-width: var(--breite-text);
+  padding-block: calc(var(--block-abstand) * 2);
+}
+
+.rechtstext h1 {
+  font-size: var(--h2);
+}
+
+.rechtstext h2 {
+  margin-top: var(--abstand-5);
+  font-size: var(--h5);
+}
+
+.rechtstext-stand {
+  margin-top: var(--abstand-5);
+  color: var(--farbe-grau);
+  font-size: var(--text-klein);
+}
+
 /* ---------- Bereiche (vorläufig) ---------- */
 .bereich {
   padding-block: calc(var(--block-abstand) * 2);
