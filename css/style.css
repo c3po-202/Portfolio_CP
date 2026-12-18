@@ -353,6 +353,89 @@ details[open] > summary {
   margin-bottom: var(--abstand-2);
 }
 
+/* ---------- Über mich ---------- */
+/* Weiße Karte auf Creme. Handy: Bild oben, Text darunter. Ab 760px nebeneinander. */
+.ueber-mich {
+  display: grid;
+  gap: var(--abstand-5);
+  padding: var(--abstand-4);
+  background: var(--farbe-flaeche);
+}
+
+@media (min-width: 760px) {
+  .ueber-mich {
+    grid-template-columns: minmax(220px, 360px) 1fr;
+    align-items: start;
+    padding: var(--abstand-5);
+  }
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--farbe-linie);
+}
+
+.ueber-mich-text {
+  max-width: var(--breite-text);
+}
+
+/* ---------- Meine Arbeit (Referenzen) ---------- */
+.referenz {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: var(--abstand-4);
+  background: var(--farbe-flaeche);
+}
+
+.referenz img {
+  width: 96px;
+  height: auto;
+  margin-bottom: var(--abstand-3);
+}
+
+/* Art der Zusammenarbeit (Moderation, Mediation, Beratung) als kleine Zeile über dem Zitat */
+.referenz-art {
+  margin-bottom: var(--abstand-2);
+  color: var(--farbe-akzent);
+  font-family: var(--schrift-sans);
+  font-size: var(--text-klein);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Zitate sind lang, deshalb Textgröße statt großer Schrift */
+.referenz blockquote {
+  margin: 0 0 var(--abstand-3);
+  font-family: var(--schrift-ueberschrift);
+  font-size: var(--text);
+  line-height: 1.5;
+}
+
+.referenz blockquote p {
+  margin: 0 0 var(--abstand-2);
+}
+
+.referenz blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Vier Referenzen: Handy eine Spalte, ab 760px zwei Spalten (2 x 2) */
+@media (min-width: 760px) {
+  .karten.karten-referenzen {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.referenz figcaption {
+  margin-top: auto;
+  color: var(--farbe-grau);
+  font-size: var(--text-klein);
+}
+
 /* ---------- Bereiche (vorläufig) ---------- */
 .bereich {
   padding-block: calc(var(--block-abstand) * 2);
