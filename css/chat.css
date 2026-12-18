@@ -1,0 +1,166 @@
+/* ==========================================================
+   Chat-Button, Datenschutzhinweis und Farben für den n8n-Chat
+   Werte kommen aus design.md.
+   ========================================================== */
+
+/* ---------- Eigener Button unten rechts und Hinweis davor ---------- */
+.chat-start {
+  position: fixed;
+  right: var(--abstand-3);
+  bottom: var(--abstand-3);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--abstand-2);
+  max-width: calc(100vw - 2 * var(--abstand-3));
+}
+
+.chat-start[hidden] {
+  display: none;
+}
+
+/* Button: Blau mit weißem Text (ca. 5,0 : 1), eckig, mind. 44px hoch */
+.chat-knopf {
+  min-height: 44px;
+  padding: 0.9em 1.2em;
+  border: 1px solid var(--farbe-akzent);
+  background: var(--farbe-akzent);
+  color: var(--farbe-flaeche);
+  font-family: var(--schrift-sans);
+  font-size: var(--text-klein);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.chat-knopf:hover {
+  text-decoration: underline;
+}
+
+/* Fokusring wie auf der ganzen Seite, auf Blau gut sichtbar */
+.chat-knopf:focus-visible {
+  outline: 3px solid var(--farbe-text);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--farbe-flaeche);
+}
+
+.chat-hinweis {
+  width: min(360px, 100%);
+  padding: var(--abstand-4);
+  border: 1px solid var(--farbe-rand-bedienelement);
+  background: var(--farbe-flaeche);
+  color: var(--farbe-text);
+  font-size: var(--text-klein);
+  line-height: 1.5;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.chat-hinweis[hidden] {
+  display: none;
+}
+
+.chat-hinweis h2 {
+  margin-bottom: var(--abstand-2);
+  font-size: var(--h6);
+}
+
+.chat-hinweis p {
+  margin-bottom: var(--abstand-2);
+}
+
+.chat-hinweis-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2);
+  margin-top: var(--abstand-3);
+}
+
+/* Zweiter Button: Umriss statt Fläche */
+.knopf-umriss {
+  background: var(--farbe-flaeche);
+  color: var(--farbe-text);
+}
+
+.chat-hinweis .knopf:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.chat-meldung {
+  margin: var(--abstand-3) 0 0;
+  padding: var(--abstand-2);
+  border-left: 4px solid var(--farbe-text);
+  background: var(--farbe-hintergrund);
+  font-weight: 500;
+}
+
+/* ---------- Farben und Form für den n8n-Chat (wird nach Klick geladen) ----------
+   "html:root" ist spezifischer als ":root" im Chat-Stylesheet und gewinnt deshalb. */
+html:root {
+  --chat--color--primary: #447690;
+  --chat--color--primary-shade-50: #355d73;
+  --chat--color--primary--shade-100: #2b4c5e;
+  --chat--color--secondary: #447690;
+  --chat--color-secondary-shade-50: #355d73;
+  --chat--color-white: #FFFFFF;
+  --chat--color-light: #FFF8E6;
+  --chat--color-light-shade-50: #E5DECB;
+  --chat--color-light-shade-100: #E5DECB;
+  --chat--color-medium: #66635A;
+  --chat--color-dark: #000000;
+  --chat--color-disabled: #66635A;
+  --chat--color-typing: #66635A;
+
+  --chat--font-family: "Inter", system-ui, sans-serif;
+  --chat--border-radius: 0;
+  --chat--spacing: 1rem;
+
+  --chat--window--z-index: 1000;
+  --chat--window--width: min(400px, calc(100vw - 32px));
+  --chat--window--height: min(640px, 80vh);
+  --chat--window--border: 1px solid #66635A;
+  --chat--window--border-radius: 0;
+
+  --chat--header--background: #447690;
+  --chat--header--color: #FFFFFF;
+  --chat--heading--font-size: 1.5rem;
+
+  --chat--toggle--background: #447690;
+  --chat--toggle--hover--background: #355d73;
+  --chat--toggle--active--background: #2b4c5e;
+  --chat--toggle--color: #FFFFFF;
+  --chat--toggle--border-radius: 0;
+
+  --chat--message--bot--background: #FFFFFF;
+  --chat--message--bot--color: #000000;
+  --chat--message--bot--border: 1px solid #E5DECB;
+  --chat--message--user--background: #447690;
+  --chat--message--user--color: #FFFFFF;
+
+  --chat--input--border: 1px solid #66635A;
+  --chat--input--border-radius: 0;
+  --chat--input--text-color: #000000;
+  --chat--input--send--button--background: #FFFFFF;
+  --chat--input--send--button--color: #447690;
+
+  --chat--button--border-radius: 0;
+  --chat--footer--padding: 0;
+}
+
+/* Fokus im Chat sichtbar machen */
+.n8n-chat button:focus-visible,
+.n8n-chat textarea:focus-visible,
+.n8n-chat input:focus-visible,
+.chat-window-toggle:focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #FFFFFF;
+}
+
+/* Wer weniger Bewegung wünscht, bekommt keine Übergänge */
+@media (prefers-reduced-motion: reduce) {
+  html:root {
+    --chat--transition-duration: 0s;
+  }
+}

@@ -70,6 +70,15 @@ Gestaltung: Farbschema der alten Seite (Schwarz, Weiß, Hintergrund #FFF8E6, Bla
 - [ ] Die ganze Seite ist per Tastatur bedienbar, der Fokus ist sichtbar
 - [ ] Überschriften sind logisch gegliedert (eine h1, dann h2, h3)
 
+### Chat "Fragen an mein Portfolio" (Zusatz)
+- [ ] Button unten rechts ist auf jeder Seitenbreite sichtbar und per Tastatur bedienbar
+- [ ] Vor dem Klick auf "Chat starten" werden keine Daten an n8n oder Dritte gesendet (Prüfung im Browser unter Network)
+- [ ] Der Hinweis nennt, dass eine KI antwortet, und verlinkt auf die Datenschutzerklärung
+- [ ] Chat ist in den Seitenfarben gestaltet und Text hat mind. 4,5 : 1 Kontrast
+- [ ] Der Chat antwortet auf Testfragen sinnvoll und erfindet nichts über Charlotte Popp
+- [ ] Datenschutzerklärung enthält einen Abschnitt zum Chat
+- [ ] Lizenz der n8n-Chat-Dateien ist geklärt
+
 ### Technik und Qualität
 - [ ] Reines HTML, CSS und JavaScript, eine index.html, kein Build-Schritt
 - [ ] Alle Links und Anker-Sprünge funktionieren

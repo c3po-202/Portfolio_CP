@@ -48,6 +48,16 @@ Glossar: Jeder Begriff als details/summary (funktioniert ohne JavaScript, per Ta
 - Charlottes E-Mail-Adresse und Telefonnummer stehen nicht im Seitencode, nur im Impressum (rechtlich vorgeschrieben).
 - Vor dem Live-Gang: AV-Vertrag im Jotform-Konto abschließen, Jotform in der Datenschutzerklärung nennen, Formular testen (Eingang kommt an).
 
+## Chat "Fragen an mein Portfolio" (n8n)
+- Zusatz zum PRD, nachträglich beschlossen. n8n läuft in der n8n-Cloud, EU-Region (Angabe von Charlotte). Welches KI-Modell dahinter liegt, ist für die Datenschutzerklärung noch zu klären.
+- Dateien: js/chat.js (eigener Lader und Einstellung), css/chat.css (Button, Hinweis, Farben), js/vendor/n8n-chat.umd.js und css/vendor/n8n-chat.css (n8n-Paket @n8n/chat Version 2.6.4, selbst gehostet, unverändert), js/vendor/n8n-chat-LICENSE.md (Lizenz, muss beiliegen).
+- Es wird die UMD-Variante verwendet, damit die Seite auch per Doppelklick von der Festplatte funktioniert (ES-Module werden dort vom Browser blockiert).
+- Ablauf: Button "Fragen an mein Portfolio" unten rechts, Klick öffnet einen Hinweis (KI, Datenübertragung, Link zur Datenschutzerklärung). Erst "Chat starten" lädt die Dateien und verbindet mit n8n. Davor fließen keine Daten.
+- Die Chat-Adresse steht in js/chat.js in der Konstante CHAT_WEBHOOK_URL (leer = Chat nicht eingerichtet). Die Adresse ist kein Passwort, in n8n sollten aber Begrenzungen gegen Missbrauch aktiv sein (zulässige Herkunft/Origin, Rate Limit).
+- Farben und Form im Chat folgen design.md (Blau #447690, Creme, eckig, Inter), gesetzt über CSS-Variablen in css/chat.css.
+- Lizenz: n8n Sustainable Use License. Nutzung nur für eigene Geschäftszwecke bzw. nicht kommerzielle Zwecke, Weitergabe nur kostenlos und nicht kommerziell. Bei einer öffentlichen Freelancer-Seite ist das ein Grenzfall. Vor dem Live-Gang bei n8n nachfragen oder rechtlich prüfen.
+- Datenschutzerklärung muss einen Abschnitt zum Chat enthalten (n8n Cloud, KI-Anbieter, Zweck, Löschfristen laut n8n-Einstellungen).
+
 ## GIFs
 - Dateien: LameLoop, LameSotku, LameSpiraali, LamePallot (aus dem Bestand der alten Seite, von Charlotte bereitzustellen) plus je ein Standbild (PNG/JPG).
 - Verhalten, umgesetzt in js/script.js:

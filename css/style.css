@@ -283,6 +283,76 @@ a:hover {
   box-shadow: 0 0 0 5px var(--farbe-text);
 }
 
+/* ---------- Säulen-Karten ---------- */
+.einleitung {
+  max-width: var(--breite-text);
+  margin-bottom: var(--abstand-5);
+  font-size: var(--text-gross);
+}
+
+/* Handy: eine Spalte. Ab 960px drei Spalten (bei zwei Spalten bliebe eine Karte allein). */
+.karten {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--rahmen-sektion);
+}
+
+@media (min-width: 960px) {
+  .karten {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.karte {
+  display: flex;
+  flex-direction: column;
+  padding: var(--abstand-4);
+  background: var(--farbe-flaeche);
+}
+
+/* Karten-Überschrift: Serifenschrift, kleiner als h3, lange Wörter werden getrennt */
+.karte h3 {
+  font-family: var(--schrift-ueberschrift);
+  font-size: var(--h6);
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* Quadratisches Feld für das GIF, Bild passt hinein ohne Verzerrung.
+   Die GIFs haben weißen Hintergrund und liegen deshalb auf der weißen Karte. */
+.gif-feld {
+  aspect-ratio: 1 / 1;
+  margin-bottom: var(--abstand-4);
+  border: 1px solid var(--farbe-linie);
+  background: var(--farbe-flaeche);
+}
+
+.gif-feld img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* "Mehr"-Aufklapper */
+summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--farbe-akzent);
+  font-family: var(--schrift-sans);
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+summary:hover {
+  text-decoration: none;
+}
+
+details[open] > summary {
+  margin-bottom: var(--abstand-2);
+}
+
 /* ---------- Bereiche (vorläufig) ---------- */
 .bereich {
   padding-block: calc(var(--block-abstand) * 2);

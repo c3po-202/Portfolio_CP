@@ -6,6 +6,7 @@
   <title>Charlotte Popp – Miteinander besser sein.</title>
   <meta name="description" content="Moderation, Mediation, Projekt- und Prozessmanagement sowie Organisationsentwicklung für Kultur und Kreativwirtschaft.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
 </head>
 <body>
   <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
@@ -42,7 +43,46 @@
     <section id="saeulen" class="bereich">
       <div class="wrap">
         <h2>Drei Säulen</h2>
-        <p class="platzhalter">Folgt in Bauschritt 3.</p>
+        <p class="einleitung">Drei Arbeitsfelder, ein Anliegen: dass Menschen in Organisationen, Projekten und Teams gut zusammenarbeiten.</p>
+
+        <div class="karten">
+          <!-- Die GIFs sind Dekoration (leerer Alternativtext). Das Skript macht sie in Bauschritt 6 per Tastatur und Tippen steuerbar. -->
+          <article class="karte">
+            <div class="gif-feld" data-gif>
+              <img src="bilder/gif-moderation-mediation.gif" alt="">
+            </div>
+            <h3>Moderation &amp; Mediation</h3>
+            <p>Workshops, Meetings und Teamretreats strukturiere ich so, dass alle zu Wort kommen und Ergebnisse entstehen. Wenn es hakt, begleite ich Konflikte lösungsfokussiert.</p>
+            <details>
+              <summary>Mehr</summary>
+              <p>Konflikte sind eine Chance für besseres Verständnis. Als ausgebildete Mediatorin und Mitglied im Bundesverband Mediation unterstütze ich Sie dabei, Spannungen anzusprechen und tragfähige Vereinbarungen zu finden.</p>
+            </details>
+          </article>
+
+          <article class="karte">
+            <div class="gif-feld" data-gif>
+              <img src="bilder/gif-projekt-prozess.gif" alt="">
+            </div>
+            <h3>Projekt- und Prozessmanagement</h3>
+            <p>Ich bringe Projekte und Abläufe in Struktur: von der Klärung der Ziele über Rollen und Planung bis zur Umsetzung, passend zum Alltag in Kultur und Kreativwirtschaft.</p>
+            <details>
+              <summary>Mehr</summary>
+              <p>Seit 2010 leite ich Gestaltungs- und Strategieprojekte, unter anderem zu Standort- und Markenentwicklung sowie zu Ausstellung, Film und Theater.</p>
+            </details>
+          </article>
+
+          <article class="karte">
+            <div class="gif-feld" data-gif>
+              <img src="bilder/gif-organisation-change.gif" alt="">
+            </div>
+            <h3>Organisationsentwicklung &amp; Transformation</h3>
+            <p>Ich begleite Organisationen und Teams durch Veränderung: systemisch, beteiligungsorientiert und mit Feldkompetenz in Kultur und Kreativwirtschaft.</p>
+            <details>
+              <summary>Mehr</summary>
+              <p class="platzhalter">[Platzhalter: Hier ergänzen, was Sie in Organisationsentwicklung und Change konkret anbieten, zum Beispiel Formate und Themen.]</p>
+            </details>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -85,5 +125,23 @@
       <p>Auf Basis von Gestaltungselementen von Santiago Da Silva und Sonja Leistikow sowie dem Theme Poe von Anders Norén.</p>
     </div>
   </footer>
+
+  <!-- Chat "Fragen an mein Portfolio": wird erst nach Klick auf "Chat starten" geladen.
+       Ohne JavaScript bleibt der Bereich verborgen. -->
+  <div class="chat-start" id="chat-start" hidden>
+    <div class="chat-hinweis" id="chat-hinweis" role="region" aria-labelledby="chat-hinweis-titel" tabindex="-1" hidden>
+      <h2 id="chat-hinweis-titel">Fragen an mein Portfolio</h2>
+      <p>Dieser Chat wird von einer <strong>KI</strong> beantwortet, nicht von einem Menschen. Antworten können Fehler enthalten.</p>
+      <p>Wenn Sie den Chat starten, werden Ihre Nachrichten an einen Server in der EU (n8n Cloud) und von dort an einen KI-Dienst übertragen. Bitte geben Sie keine persönlichen Daten ein. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <div class="chat-hinweis-knoepfe">
+        <button type="button" class="knopf" id="chat-laden">Chat starten</button>
+        <button type="button" class="knopf knopf-umriss" id="chat-schliessen">Schließen</button>
+      </div>
+      <p class="chat-meldung" id="chat-meldung" role="alert" hidden></p>
+    </div>
+    <button type="button" class="chat-knopf" aria-expanded="false" aria-controls="chat-hinweis">Fragen an mein Portfolio</button>
+  </div>
+
+  <script src="js/chat.js"></script>
 </body>
 </html>
