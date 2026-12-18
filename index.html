@@ -107,7 +107,10 @@
         <h2>Meine Arbeit</h2>
         <p class="einleitung">Stimmen aus Moderation, Mediation und Beratung.</p>
 
-        <div class="karten karten-referenzen">
+        <!-- Karussell ohne automatischen Wechsel. Wischen und Scrollen funktionieren auch ohne Skript,
+             die Schaltflächen und die Anzeige blendet js/script.js ein. -->
+        <div class="karussell" role="region" aria-roledescription="Karussell" aria-label="Stimmen zu meiner Arbeit">
+          <div class="karussell-spur" tabindex="0">
           <!-- Zitate wie auf der alten Seite. Reihenfolge: Moderation, Mediation, Beratung, Mediation. -->
           <figure class="referenz">
             <img src="bilder/referenz-kranz.png" width="150" height="150" loading="lazy" alt="">
@@ -145,21 +148,115 @@
             </blockquote>
             <figcaption>Anonyme:r Mediant:in, Juli/August 2023</figcaption>
           </figure>
+          </div>
+
+          <div class="karussell-steuerung" hidden>
+            <button type="button" class="knopf knopf-umriss" data-richtung="-1" aria-label="Zurück zur vorherigen Stimme"><span aria-hidden="true">←</span>&nbsp;Zurück</button>
+            <p class="karussell-stand" aria-live="polite"></p>
+            <button type="button" class="knopf knopf-umriss" data-richtung="1" aria-label="Weiter zur nächsten Stimme">Weiter&nbsp;<span aria-hidden="true">→</span></button>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="kontakt" class="bereich">
+    <section id="kontakt" class="kontakt">
       <div class="wrap">
-        <h2>Kontakt</h2>
-        <p class="platzhalter">Folgt in Bauschritt 5.</p>
+        <h2>Hier geht es zum ersten <span class="kein-umbruch">Kennenlern-Gespräch</span></h2>
+        <p class="einleitung">Schreiben Sie mir, worum es geht. Ich melde mich bei Ihnen.</p>
+
+        <div class="kontakt-karte">
+          <div class="gif-feld gif-klein" data-gif>
+            <img src="bilder/gif-kontakt.gif" alt="">
+          </div>
+          <div class="kontakt-inhalt">
+            <!-- Das Formular (Jotform, EU) wird in Bauschritt 6 per Skript nach Klick geladen. -->
+            <div id="formular-bereich" aria-live="polite">
+              <p>Das Kontaktformular wird von <strong>Jotform</strong> bereitgestellt (Server in der EU). Erst wenn Sie auf „Formular laden“ klicken, wird eine Verbindung zu Jotform aufgebaut. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+              <button type="button" class="knopf" id="formular-laden" data-formular-url="">Formular laden</button>
+              <noscript>
+                <p class="platzhalter">Für das Formular wird JavaScript benötigt. Alternativ erreichen Sie mich über die Kontaktangaben im <a href="impressum.html">Impressum</a>.</p>
+              </noscript>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="glossar" class="bereich">
       <div class="wrap">
         <h2>Glossar</h2>
-        <p class="platzhalter">Folgt in Bauschritt 5.</p>
+        <p class="einleitung">Wichtige Begriffe und Methoden, kurz und verständlich erklärt. So bekommen Sie einen Eindruck davon, wie ich arbeite.</p>
+        <!-- Entwurf der Begriffe und Erklärungen. Bitte fachlich prüfen und nach Ihrer Arbeitsweise anpassen. -->
+
+        <div class="glossar">
+          <section class="glossar-gruppe" aria-labelledby="glossar-1">
+            <h3 id="glossar-1">Moderation &amp; Mediation</h3>
+            <details>
+              <summary>Moderation</summary>
+              <p>Eine Moderation leitet Gespräche, Workshops und Meetings, ohne selbst inhaltlich zu entscheiden. Sie sorgt für Struktur, Zeit und dafür, dass alle zu Wort kommen.</p>
+            </details>
+            <details>
+              <summary>Facilitation</summary>
+              <p>Englisch für „ermöglichen“. Ähnlich wie Moderation, mit stärkerem Blick auf die Gestaltung des gesamten Prozesses: Mit passenden Methoden kommt eine Gruppe selbst zu ihren Ergebnissen.</p>
+            </details>
+            <details>
+              <summary>Mediation</summary>
+              <p>Ein freiwilliges und vertrauliches Verfahren, in dem eine neutrale Person Konfliktparteien dabei unterstützt, selbst eine tragfähige Lösung zu finden. Die Mediatorin entscheidet nichts, sie begleitet das Gespräch.</p>
+            </details>
+            <details>
+              <summary>Allparteilichkeit</summary>
+              <p>Haltung in der Mediation: Die Mediatorin ist für alle Beteiligten da, nicht für eine Seite. Sie achtet darauf, dass jede Sicht gehört wird.</p>
+            </details>
+            <details>
+              <summary>Gewaltfreie Kommunikation</summary>
+              <p>Ein Ansatz von Marshall B. Rosenberg, um ohne Vorwürfe zu sprechen. In vier Schritten wird gesagt, was man wahrnimmt, was man fühlt, was man braucht und worum man bittet.</p>
+            </details>
+          </section>
+
+          <section class="glossar-gruppe" aria-labelledby="glossar-2">
+            <h3 id="glossar-2">Projekt- und Prozessmanagement</h3>
+            <details>
+              <summary>Projektauftrag</summary>
+              <p>Die gemeinsame Klärung am Anfang: Was ist das Ziel, wer ist beteiligt, bis wann soll was fertig sein und was gehört bewusst nicht dazu?</p>
+            </details>
+            <details>
+              <summary>Stakeholder</summary>
+              <p>Alle Personen und Gruppen, die ein Projekt beeinflussen oder von ihm betroffen sind, zum Beispiel Team, Auftraggeber, Förderer oder Publikum.</p>
+            </details>
+            <details>
+              <summary>Agiles Arbeiten</summary>
+              <p>Arbeiten in kurzen Etappen mit regelmäßigem Austausch. So lässt sich früh nachsteuern, wenn sich Anforderungen ändern.</p>
+            </details>
+            <details>
+              <summary>Kanban</summary>
+              <p>Eine einfache Methode, Aufgaben auf einem Board sichtbar zu machen, meist in den Spalten „zu tun“, „in Arbeit“ und „erledigt“. Das hilft, nicht zu viel gleichzeitig anzufangen.</p>
+            </details>
+            <details>
+              <summary>Retrospektive</summary>
+              <p>Ein gemeinsamer Rückblick nach einem Projektabschnitt: Was lief gut, was möchten wir beim nächsten Mal anders machen?</p>
+            </details>
+          </section>
+
+          <section class="glossar-gruppe" aria-labelledby="glossar-3">
+            <h3 id="glossar-3">Organisationsentwicklung &amp; Transformation</h3>
+            <details>
+              <summary>Systemische Beratung</summary>
+              <p>Beratung, die eine Organisation als Geflecht aus Beziehungen, Rollen und Regeln betrachtet. Sie fragt mehr, als sie rät, und hilft dabei, wiederkehrende Muster zu erkennen.</p>
+            </details>
+            <details>
+              <summary>Feldkompetenz</summary>
+              <p>Kenntnis des Arbeitsfelds, in dem beraten wird, hier der Kultur und Kreativwirtschaft: ihre Arbeitsweisen, Finanzierung und Eigenheiten.</p>
+            </details>
+            <details>
+              <summary>Organisationsentwicklung</summary>
+              <p>Die geplante, beteiligungsorientierte Weiterentwicklung einer Organisation: ihrer Strukturen, Abläufe und Zusammenarbeit.</p>
+            </details>
+            <details>
+              <summary>Transformation und Change</summary>
+              <p>Größere Veränderungen, etwa eine neue Ausrichtung oder ein Wechsel der Arbeitsweise. Entscheidend ist, die Menschen früh einzubeziehen, damit der Wandel getragen wird.</p>
+            </details>
+          </section>
+        </div>
       </div>
     </section>
   </main>
@@ -191,6 +288,7 @@
     <button type="button" class="chat-knopf" aria-expanded="false" aria-controls="chat-hinweis">Fragen an mein Portfolio</button>
   </div>
 
+  <script src="js/script.js"></script>
   <script src="js/chat.js"></script>
 </body>
 </html>

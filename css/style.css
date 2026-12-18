@@ -423,17 +423,170 @@ details[open] > summary {
   margin-bottom: 0;
 }
 
-/* Vier Referenzen: Handy eine Spalte, ab 760px zwei Spalten (2 x 2) */
-@media (min-width: 760px) {
-  .karten.karten-referenzen {
-    grid-template-columns: repeat(2, 1fr);
+/* ---------- Karussell für die Stimmen ----------
+   Reine CSS-Lösung mit "Einrasten" beim Wischen. Handy: eine Karte, ab 760px zwei.
+   Es wechselt nichts automatisch. */
+.karussell-spur {
+  display: flex;
+  gap: var(--rahmen-sektion);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  padding-bottom: var(--abstand-2); /* Platz für die Scrollleiste */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .karussell-spur {
+    scroll-behavior: auto;
   }
+}
+
+.karussell-spur .referenz {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 760px) {
+  .karussell-spur .referenz {
+    flex-basis: calc((100% - var(--rahmen-sektion)) / 2);
+  }
+}
+
+.karussell-steuerung {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+  margin-top: var(--abstand-4);
+}
+
+.karussell-steuerung[hidden] {
+  display: none;
+}
+
+.karussell-stand {
+  margin: 0;
+  font-family: var(--schrift-sans);
+  font-size: var(--text-klein);
+  text-align: center;
+}
+
+/* Zweiter Button-Stil: weiße Fläche mit schwarzem Rand */
+.knopf-umriss {
+  background: var(--farbe-flaeche);
+  color: var(--farbe-text);
+}
+
+.knopf:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.knopf:disabled:hover {
+  text-decoration: none;
 }
 
 .referenz figcaption {
   margin-top: auto;
   color: var(--farbe-grau);
   font-size: var(--text-klein);
+}
+
+/* ---------- Kontakt (blaues Band) ---------- */
+/* Weißer Text auf Blau (ca. 5,0 : 1). Das Formular liegt auf einer weißen Karte. */
+.kontakt {
+  padding-block: calc(var(--block-abstand) * 2);
+  background: var(--farbe-akzent);
+  color: var(--farbe-flaeche);
+}
+
+.kontakt h2 {
+  color: var(--farbe-flaeche);
+}
+
+/* Einleitung im Kontaktband nicht auf 640px begrenzen, damit der Satz in eine Zeile passt */
+.kontakt .einleitung {
+  max-width: none;
+  color: var(--farbe-flaeche);
+}
+
+/* Wort ohne Zeilenumbruch. Auf sehr schmalen Handys erlaubt, sonst wäre das Wort breiter als der Bildschirm. */
+@media (min-width: 600px) {
+  .kein-umbruch {
+    white-space: nowrap;
+  }
+}
+
+.kontakt :focus-visible {
+  outline-color: var(--farbe-flaeche);
+  box-shadow: 0 0 0 5px var(--farbe-text);
+}
+
+.kontakt-karte {
+  display: grid;
+  gap: var(--abstand-4);
+  padding: var(--abstand-4);
+  background: var(--farbe-flaeche);
+  color: var(--farbe-text);
+}
+
+/* Innerhalb der weißen Karte gelten wieder die normalen Fokusfarben */
+.kontakt-karte :focus-visible {
+  outline-color: var(--farbe-text);
+  box-shadow: 0 0 0 5px var(--farbe-flaeche);
+}
+
+@media (min-width: 760px) {
+  .kontakt-karte {
+    grid-template-columns: 200px 1fr;
+    align-items: start;
+    padding: var(--abstand-5);
+  }
+}
+
+.gif-klein {
+  width: 100%;
+  max-width: 200px;
+  margin-bottom: 0;
+}
+
+.kontakt-inhalt {
+  max-width: var(--breite-text);
+}
+
+/* ---------- Glossar ---------- */
+/* Drei weiße Karten, je Säule eine. Handy untereinander, Desktop nebeneinander. */
+.glossar {
+  display: grid;
+  gap: var(--rahmen-sektion);
+}
+
+@media (min-width: 960px) {
+  .glossar {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+}
+
+.glossar-gruppe {
+  padding: var(--abstand-4);
+  background: var(--farbe-flaeche);
+}
+
+.glossar-gruppe h3 {
+  margin-bottom: var(--abstand-3);
+  font-size: var(--h6);
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.glossar-gruppe details {
+  border-top: 1px solid var(--farbe-linie);
+}
+
+.glossar-gruppe details p {
+  margin-bottom: var(--abstand-3);
 }
 
 /* ---------- Bereiche (vorläufig) ---------- */
